@@ -1,6 +1,7 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from typing import List, Dict, Any, Optional
+from pymongo import MongoClient
 
 # Importamos los servicios que vas a programar abajo
 import agent_service
@@ -8,6 +9,17 @@ import risk_analytics
 import report_generator
 
 app = FastAPI(title="Servicio de IA - Segundo Parcial Ingeniería de Software 1")
+
+# ── CONFIGURACIÓN DE MONGODB ATLAS ──────────────────────────────────────────
+MONGO_URI = "mongodb+srv://madelinejb17_db_user:1ZcPb01yn1UfHSrI@workflow.k80lalw.mongodb.net/workflow_db?retryWrites=true&w=majority"
+
+try:
+    client = MongoClient(MONGO_URI)
+    db = client["workflow_db"]  # Instancia global de la base de datos
+    print("🚀 Conexión exitosa a MongoDB Atlas desde FastAPI")
+except Exception as e:
+    print(f"❌ Error al conectar a MongoDB Atlas: {e}")
+# ────────────────────────────────────────────────────────────────────────────
 
 # --- MODELOS DE DATOS (Pydantic) ---
 class TextRequest(BaseModel):
